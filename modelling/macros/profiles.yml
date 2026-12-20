@@ -1,0 +1,6 @@
+modelling:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/football.duckdb
