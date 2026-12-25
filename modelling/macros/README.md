@@ -1,15 +1,14 @@
-Welcome to your new dbt project!
+# dbt macros
 
-### Using the starter project
+This directory is reserved for reusable dbt Jinja macros. The project does not
+currently require any custom macros.
 
-Try running the following commands:
-- dbt run
-- dbt test
+Run the project from `modelling/`:
 
+```bash
+dbt run --profiles-dir .
+dbt test --profiles-dir .
+```
 
-### Resources:
-- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
-- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
-- Join the [chat](https://community.getdbt.com/) on Slack for live discussions and support
-- Find [dbt events](https://events.getdbt.com) near you
-- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
+See the repository [README](../../README.md) for project setup and data
+ingestion instructions.

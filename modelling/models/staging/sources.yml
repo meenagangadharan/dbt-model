@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: football
+    schema: main
+    description: Raw football data ingested from the API.
+
+    tables:
+      - name: raw_scorers
+        description: Top ten scorers per competition and season.
+
+      - name: raw_standings
+        description: Team standings per competition and season.

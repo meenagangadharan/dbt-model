@@ -1,0 +1,3 @@
+SELECT *
+            FROM "football"."main"."mart_team_scorer_reliance"
+            ORDER BY reliance_pct DESC NULLS LAST
