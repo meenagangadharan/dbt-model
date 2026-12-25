@@ -1,0 +1,61 @@
+
+version: 2
+
+models:
+  - name: stg_scorers
+    description: Top ten scorers per competition and season.
+
+    columns:
+      - name: player_id
+        data_tests:
+          - not_null
+
+      - name: team_id
+        data_tests:
+          - not_null
+
+      - name: competition_code
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['PL', 'PD', 'SA']
+
+      - name: season
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2023, 2024]
+                quote: false
+
+      - name: goals
+        data_tests:
+          - not_null
+
+  - name: stg_standings
+    description: Total team standings per competition and season.
+
+    columns:
+      - name: team_id
+        data_tests:
+          - not_null
+
+      - name: competition_code
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['PL', 'PD', 'SA']
+
+      - name: season
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2023, 2024]
+                quote: false
+
+      - name: goals_for
+        data_tests:
+          - not_null
