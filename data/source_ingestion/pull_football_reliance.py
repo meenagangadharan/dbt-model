@@ -8,8 +8,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+import ssl
+import truststore
 
-
+SSL_CONTEXT = truststore.SSLContext(
+    ssl.PROTOCOL_TLS_CLIENT
+)
 API_BASE_URL = "https://api.football-data.org/v4"
 COMPETITIONS = {
     "La Liga": "PD",
@@ -37,7 +41,7 @@ def api_get(path, api_token, params=None):
 
     for attempt in range(5):
         try:
-            with urllib.request.urlopen(request, timeout=30) as response:
+            with urllib.request.urlopen(request,timeout=30,context=SSL_CONTEXT) as response:
                 return json.load(response)
         except urllib.error.HTTPError as error:
             body = error.read().decode("utf-8", errors="replace")

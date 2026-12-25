@@ -56,8 +56,6 @@ Run dbt commands from the dbt project directory:
 cd modelling
 dbt run --profiles-dir .
 dbt test --profiles-dir .
-dbt docs generate --profiles-dir .
-dbt docs serve --profiles-dir .
 ```
 
 The development profile connects to `../data/football.duckdb`. dbt builds:
@@ -91,3 +89,18 @@ top-scorer totals and calculates:
 - `top_scorer_count`
 - `reliance_pct` - top-scorer goals as a percentage of team goals
 - `reliance_rank` - rank within competition and season
+
+## Check the final output
+
+dbt show --profiles-dir . \
+  --inline "SELECT
+      competition_code as code,
+      season,
+      <!-- team_name, -->
+      total_team_goals,
+      top_scorer_count,
+      top_scorer_goals,
+      ROUND(reliance_pct, 2) AS reliance_pct
+    FROM {{ ref('mart_team_scorer_reliance') }}
+    ORDER BY reliance_pct DESC NULLS LAST" \
+  --limit 10
